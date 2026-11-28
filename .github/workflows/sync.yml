@@ -1,0 +1,21 @@
+name: Sync Prom.ua
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 sync_prom.py
+      - run: |
+          git config user.name "BagLover Bot"
+          git config user.email "bot@baglover.ua"
+          git add products.js
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-sync Prom.ua" && git push)
