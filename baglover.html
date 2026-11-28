@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BagLover — сумки, гаманці та аксесуари</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--card:#FFF9FA;--pink:#F4B8C4;--rose:#E899A8;--text:#2B2B2B;--muted:#7a6f72;--line:#f3e1e5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',Arial,sans-serif;line-height:1.6}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.header-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{font-size:2rem;color:var(--rose);cursor:pointer;letter-spacing:.5px;background:none;border:0}
+.nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.nav-link{background:none;border:0;padding:8px 14px;border-radius:20px;font-size:.95rem;color:var(--text);font-weight:600}
+.nav-link:hover{background:var(--card)}
+.nav-link.active{background:var(--pink);color:#fff}
+.cart-btn{position:relative;background:var(--card);border:1px solid var(--pink);border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+.cart-btn svg{width:22px;height:22px;stroke:var(--rose);fill:none;stroke-width:1.8}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--rose);color:#fff;font-size:.72rem;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 4px}
+.page{display:none;max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+.page.active{display:block}
+.btn{display:inline-block;background:var(--rose);color:#fff;border:0;border-radius:26px;padding:12px 28px;font-weight:700;font-size:1rem;text-decoration:none;transition:background .2s}
+.btn:hover{background:#dd8496}
+.btn-light{background:#fff;color:var(--rose);border:1px solid var(--pink)}
+.btn-light:hover{background:var(--card)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;background:linear-gradient(120deg,var(--card),#fdebef);border-radius:28px;padding:56px 48px;overflow:hidden}
+.hero h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.08;margin-bottom:16px}
+.hero p{color:var(--muted);max-width:460px;margin-bottom:28px;font-size:1.05rem}
+.hero-art{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero-art div{aspect-ratio:3/4;border-radius:120px 120px 20px 20px;background:var(--pink)}
+.hero-art div:nth-child(2){background:#fff;border:2px solid var(--pink);margin-top:36px;border-radius:20px 20px 120px 120px}
+.promo{margin:32px 0;background:var(--card);border:1.5px dashed var(--pink);border-radius:22px;padding:26px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.promo-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;color:var(--rose);font-weight:700}
+.promo p{color:var(--muted)}
+.section-title{font-size:2.1rem;margin:48px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card-img{aspect-ratio:1/1;background:#fdecef;display:grid;place-items:center;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-cat{font-size:.8rem;color:var(--rose);font-weight:700}
+.card-name{font-size:.95rem;line-height:1.4;flex:1}
+.card-price{font-size:1.2rem;font-weight:700}
+.card .btn{padding:10px 16px;font-size:.92rem;text-align:center}
+.category-card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:24px 18px;text-align:left;transition:border-color .2s,transform .2s;color:var(--text)}
+.category-card:hover{border-color:var(--rose);transform:translateY(-2px)}
+.category-card h3{font-size:1.35rem;margin-bottom:4px}
+.category-card span{color:var(--muted);font-size:.88rem}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.feature{padding:28px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.feature h3{font-size:1.4rem;color:var(--rose);margin-bottom:6px}
+.page-title{font-size:2.6rem;margin-bottom:20px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.input,.select{border:1px solid var(--pink);background:#fff;border-radius:14px;padding:11px 16px;font-size:1rem;font-family:inherit;color:var(--text)}
+.input{flex:1;min-width:220px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filter-btn{border:1px solid var(--pink);background:#fff;border-radius:20px;padding:7px 16px;font-size:.9rem;color:var(--text)}
+.filter-btn.active{background:var(--rose);border-color:var(--rose);color:#fff}
+.empty{padding:40px;text-align:center;color:var(--muted);background:var(--card);border-radius:18px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.info-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.info-card h3{font-size:1.5rem;color:var(--rose);margin-bottom:6px}
+.info-card p,.info-card li{color:var(--muted)}
+.info-card ul{list-style:none}
+.info-card li{margin-bottom:6px}
+.info-card strong{color:var(--text)}
+.cart-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+.cart-item{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.cart-item img{width:84px;height:84px;object-fit:cover;border-radius:12px;background:#fdecef}
+.cart-item-name{font-size:.92rem;line-height:1.35}
+.qty{display:inline-flex;align-items:center;gap:10px;margin-top:8px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--pink);background:#fff;color:var(--rose);font-size:1.1rem;line-height:1}
+.remove-btn{background:none;border:0;color:var(--muted);font-size:.82rem;text-decoration:underline;display:block;margin-top:6px;margin-left:auto}
+.order-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:sticky;top:90px}
+.total-row{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:700;margin:12px 0 18px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-size:.85rem;font-weight:600}
+.notice{display:none;background:#fdebef;border:1px solid var(--pink);border-radius:14px;padding:16px;margin-bottom:16px}
+.notice.show{display:block}
+.footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:820px){
+.hero{grid-template-columns:1fr;padding:36px 24px}
+.hero-art{display:none}
+.cart-layout{grid-template-columns:1fr}
+.order-box{position:static}
+.cart-item{grid-template-columns:64px 1fr}
+.cart-item img{width:64px;height:64px}
+.cart-item-side{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>.product-img img, .card img, img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }</style>
+<style>.product-card > div:first-child, [class*="img"] { height: 260px !important; overflow: hidden !important; display: block !important; } .product-card img { width: 100% !important; height: 260px !important; object-fit: cover !important; }</style>
+<style>img.bl-site-logo{width:40px !important;height:40px !important;min-width:40px !important;max-width:40px !important;max-height:40px !important;border-radius:50% !important;object-fit:cover !important;display:inline-block !important;vertical-align:middle !important;margin-right:8px !important;}</style>
+</head>
+<body>
+<header class="header">
+<div class="header-inner">
+<button class="logo" data-page="home" aria-label="BagLover — на головну"><img src="https://images.prom.ua/7039700734_magazin-baglover.jpg" class="bl-site-logo" style="width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px;border:2px solid #fbcfe8;">BagLover</button>
+<nav class="nav" aria-label="Основне меню">
+<button class="nav-link active" data-page="home">Головна</button>
+<button class="nav-link" data-page="catalog">Каталог</button>
+<button class="nav-link" data-page="delivery">Доставка та оплата</button>
+<button class="nav-link" data-page="contacts">Контакти</button>
+</nav>
+<button class="cart-btn" data-page="cart" aria-label="Кошик">
+<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+<span class="cart-count" id="cartCount">0</span>
+</button>
+</div>
+</header>
+
+<main>
+<section class="page active" id="page-home">
+<div class="hero">
+<div>
+<h1>Сумки, які хочеться носити щодня</h1>
+<p>Жіночі сумочки, гаманці, рюкзаки, ремені та аксесуари у Львові. Щоденні відправки по всій Україні.</p>
+<button class="btn" data-page="catalog">Перейти до каталогу</button>
+</div>
+<div class="hero-art"><div></div><div></div></div>
+</div>
+
+<div class="promo">
+<div>
+<div class="promo-title">−10% за відмітку в сторіс Instagram</div>
+<p>Опублікуйте сторіс із відміткою @baglover_ua і отримайте знижку на замовлення.</p>
+</div>
+<a class="btn btn-light" href="https://instagram.com/baglover.ua" target="_blank" rel="noopener">Відкрити Instagram</a>
+</div>
+
+<h2 class="section-title">Популярні товари</h2>
+<div class="grid" id="popularGrid"></div>
+
+<h2 class="section-title">Категорії</h2>
+<div class="grid" id="categoryGrid"></div>
+
+<h2 class="section-title">Чому BagLover</h2>
+<div class="features">
+<div class="feature"><h3>Щоденні відправки</h3><p>Відправляємо замовлення щодня, окрім неділі, Новою Поштою та Укрпоштою.</p></div>
+<div class="feature"><h3>Перевірка перед відправкою</h3><p>Кожен товар ретельно перевіряємо перед тим, як упакувати й передати в доставку.</p></div>
+<div class="feature"><h3>Оплата при отриманні</h3><p>Накладений платіж: оплачуйте замовлення у відділенні після огляду.</p></div>
+</div>
+</section>
+
+<section class="page" id="page-catalog">
+<h1 class="page-title">Каталог</h1>
+<div class="toolbar">
+<input class="input" id="searchInput" type="search" placeholder="Пошук за назвою" aria-label="Пошук за назвою">
+<select class="select" id="sortSelect" aria-label="Сортування за ціною">
+<option value="default">Без сортування</option>
+<option value="asc">Від дешевших</option>
+<option value="desc">Від дорожчих</option>
+</select>
+</div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="catalogGrid"></div>
+</section>
+
+<section class="page" id="page-delivery">
+<h1 class="page-title">Доставка та оплата</h1>
+<div class="info-grid">
+<div class="info-card"><h3>Нова Пошта</h3><p>Доставка у відділення або поштомат по всій Україні. Відправляємо щодня.</p></div>
+<div class="info-card"><h3>Укрпошта</h3><p>Доставка у відділення Укрпошти у вашому місті.</p></div>
+<div class="info-card"><h3>Самовивіз у Львові</h3><p>Забирайте замовлення в наших точках на вул. Шпитальна, 12 або вул. Шпитальна, 20.</p></div>
+<div class="info-card"><h3>Накладений платіж</h3><p>Оплата при отриманні: перевіряєте товар і платите у відділенні пошти.</p></div>
+<div class="info-card"><h3>Оплата на картку</h3><p>Після оформлення замовлення ми надішлемо реквізити для переказу на картку.</p></div>
+</div>
+</section>
+
+<section class="page" id="page-contacts">
+<h1 class="page-title">Контакти</h1>
+<div class="info-grid">
+<div class="info-card"><h3>Адреси</h3><ul><li>м. Львів, вул. Шпитальна, 12</li><li>м. Львів, вул. Шпитальна, 20</li></ul></div>
+<div class="info-card"><h3>Графік роботи</h3><ul><li><strong>Пн–Сб:</strong> 10:00–19:00</li><li><strong>Нд:</strong> вихідний</li></ul></div>
+<div class="info-card"><h3>Телефони</h3><ul><li><a href="tel:+380631085814">+38 (063) 108-58-14</a></li><li><a href="tel:+380971222264">+38 (097) 122-22-64</a></li></ul></div>
+<div class="info-card"><h3>Соцмережі та пошта</h3><ul>
+<li>Instagram: <a href="https://instagram.com/baglover.ua" target="_blank" rel="noopener">@baglover_ua</a></li>
+<li>TikTok: @baglover_ua1</li>
+<li>Email: <a href="mailto:ksnazarii@ukr.net">ksnazarii@ukr.net</a></li></ul></div>
+</div>
+</section>
+
+<section class="page" id="page-cart">
+<h1 class="page-title">Кошик</h1>
+<div class="notice" id="orderNotice"></div>
+<div class="cart-layout">
+<div id="cartItems"></div>
+<form class="order-box" id="orderForm">
+<h3 style="font-size:1.6rem">Оформлення замовлення</h3>
+<div class="total-row"><span>Разом:</span><span id="cartTotal">0 грн</span></div>
+<div class="field"><label for="fName">ПІБ</label><input class="input" id="fName" required></div>
+<div class="field"><label for="fPhone">Телефон</label><input class="input" id="fPhone" type="tel" placeholder="+38 (0__) ___-__-__" required></div>
+<div class="field"><label for="fCity">Місто</label><input class="input" id="fCity" required></div>
+<div class="field"><label for="fBranch">Відділення пошти</label><input class="input" id="fBranch" placeholder="Нова Пошта №__ або Укрпошта" required></div>
+<button class="btn" type="submit" style="width:100%">Підтвердити замовлення</button>
+</form>
+</div>
+</section>
+</main>
+
+<footer class="footer">© BagLover · м. Львів · Пн–Сб 10:00–19:00</footer>
+
+<script src="products.js"></script>
+<script>
+
+const categories = ["Сумочки жіночі","Гаманці чоловічі","Гаманці жіночі","Чоловічі сумки","Чоловічі шкіряні сумки","Бананки","Рюкзаки жіночі","Ремені чоловічі","Новорічні гірлянди"];
+const placeholderImg = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="#FDECEF"/><text x="150" y="160" font-family="Georgia,serif" font-size="32" fill="#E899A8" text-anchor="middle">BagLover</text></svg>');
+
+let cart = [];
+let activeCategory = "Усі";
+
+try {
+  const saved = JSON.parse(localStorage.getItem("baglover_cart"));
+  if (Array.isArray(saved)) cart = saved;
+} catch (e) {
+  cart = [];
+}
+
+const formatPrice = (value) => value.toLocaleString("uk-UA") + " грн";
+
+const saveCart = () => {
+  try {
+    localStorage.setItem("baglover_cart", JSON.stringify(cart));
+  } catch (e) {}
+};
+
+const showPage = (name) => {
+  document.querySelectorAll(".page").forEach((page) => page.classList.toggle("active", page.id === "page-" + name));
+  document.querySelectorAll(".nav-link").forEach((link) => link.classList.toggle("active", link.dataset.page === name));
+  window.scrollTo({ top: 0 });
+  if (name === "cart") renderCart();
+};
+
+const productCard = (product) => `
+  <article class="card">
+    <div class="card-img"><img src="${product.img}" alt="${product.name}" loading="lazy" onerror="this.onerror=null;this.src=placeholderImg"></div>
+    <div class="card-body">
+      <span class="card-cat">${product.category}</span>
+      <h3 class="card-name" style="font-family:'Nunito',Arial,sans-serif;font-weight:600">${product.name}</h3>
+      <div class="card-price">${formatPrice(product.price)}</div>
+      <button class="btn" data-add="${product.id}">Додати в кошик</button>
+    </div>
+  </article>`;
+
+const renderPopular = () => {
+  document.getElementById("popularGrid").innerHTML = products.slice(0, 4).map(productCard).join("");
+};
+
+const renderCategoryCards = () => {
+  document.getElementById("categoryGrid").innerHTML = categories.map((name) => {
+    const count = products.filter((p) => p.category === name).length;
+    return `<button class="category-card" data-category="${name}"><h3>${name}</h3><span>${count} товарів</span></button>`;
+  }).join("");
+};
+
+const renderFilters = () => {
+  document.getElementById("filters").innerHTML = ["Усі"].concat(categories).map((name) =>
+    `<button class="filter-btn${name === activeCategory ? " active" : ""}" data-filter="${name}">${name}</button>`
+  ).join("");
+};
+
+const renderCatalog = () => {
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const sort = document.getElementById("sortSelect").value;
+  let list = products.filter((p) =>
+    (activeCategory === "Усі" || p.category === activeCategory) && p.name.toLowerCase().includes(query)
+  );
+  if (sort === "asc") list.sort((a, b) => a.price - b.price);
+  if (sort === "desc") list.sort((a, b) => b.price - a.price);
+  const grid = document.getElementById("catalogGrid");
+  grid.innerHTML = list.length ? list.map(productCard).join("") : '<div class="empty" style="grid-column:1/-1">Нічого не знайдено. Змініть пошуковий запит або категорію.</div>';
+  renderFilters();
+};
+
+const updateCount = () => {
+  document.getElementById("cartCount").textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+};
+
+const addToCart = (id) => {
+  const existing = cart.find((item) => item.id === id);
+  if (existing) existing.qty += 1;
+  else cart.push({ id: id, qty: 1 });
+  saveCart();
+  updateCount();
+};
+
+const changeQty = (id, delta) => {
+  const item = cart.find((entry) => entry.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter((entry) => entry.id !== id);
+  saveCart();
+  updateCount();
+  renderCart();
+};
+
+const removeItem = (id) => {
+  cart = cart.filter((entry) => entry.id !== id);
+  saveCart();
+  updateCount();
+  renderCart();
+};
+
+const renderCart = () => {
+  const box = document.getElementById("cartItems");
+  const lines = cart.map((item) => ({ item: item, product: products.find((p) => p.id === item.id) })).filter((line) => line.product);
+  if (!lines.length) {
+    box.innerHTML = '<div class="empty">Кошик порожній. <br><br><button class="btn" data-page="catalog">Перейти до каталогу</button></div>';
+  } else {
+    box.innerHTML = lines.map(({ item, product }) => `
+      <div class="cart-item">
+        <img src="${product.img}" alt="" onerror="this.onerror=null;this.src=placeholderImg">
+        <div>
+          <div class="cart-item-name">${product.name}</div>
+          <div class="qty">
+            <button data-qty="-1" data-id="${product.id}" aria-label="Менше">−</button>
+            <strong>${item.qty}</strong>
+            <button data-qty="1" data-id="${product.id}" aria-label="Більше">+</button>
+          </div>
+        </div>
+        <div class="cart-item-side">
+          <strong>${formatPrice(product.price * item.qty)}</strong>
+          <button class="remove-btn" data-remove="${product.id}">Видалити</button>
+        </div>
+      </div>`).join("");
+  }
+  const total = lines.reduce((sum, { item, product }) => sum + product.price * item.qty, 0);
+  document.getElementById("cartTotal").textContent = formatPrice(total);
+};
+
+document.addEventListener("click", (event) => {
+  const target = event.target.closest("button, a");
+  if (!target) return;
+  if (target.dataset.page) showPage(target.dataset.page);
+  if (target.dataset.add) {
+    addToCart(Number(target.dataset.add));
+    target.textContent = "Додано ✓";
+    setTimeout(() => { target.textContent = "Додати в кошик"; }, 1200);
+  }
+  if (target.dataset.category) {
+    activeCategory = target.dataset.category;
+    document.getElementById("searchInput").value = "";
+    renderCatalog();
+    showPage("catalog");
+  }
+  if (target.dataset.filter) {
+    activeCategory = target.dataset.filter;
+    renderCatalog();
+  }
+  if (target.dataset.qty) changeQty(Number(target.dataset.id), Number(target.dataset.qty));
+  if (target.dataset.remove) removeItem(Number(target.dataset.remove));
+});
+
+document.getElementById("searchInput").addEventListener("input", renderCatalog);
+document.getElementById("sortSelect").addEventListener("change", renderCatalog);
+
+document.getElementById("orderForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const notice = document.getElementById("orderNotice");
+  if (!cart.length) {
+    notice.textContent = "Додайте хоча б один товар у кошик, щоб оформити замовлення.";
+    notice.classList.add("show");
+    return;
+  }
+  const name = document.getElementById("fName").value.trim();
+  notice.textContent = "Дякуємо, " + name + "! Замовлення прийнято. Ми зв’яжемося з вами найближчим часом для підтвердження.";
+  notice.classList.add("show");
+  cart = [];
+  saveCart();
+  updateCount();
+  renderCart();
+  event.target.reset();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderPopular();
+renderCategoryCards();
+renderCatalog();
+updateCount();
+renderCart();
+</script>
+
+
+<script src="admin.js"></script>
+</body>
+</html>
