@@ -19,6 +19,9 @@ for idx, off in enumerate(root.findall(".//offers/offer"), 1):
     price = int(float(off.findtext("price") or 0))
     cid = off.findtext("categoryId") or ""
     category = cats.get(cid, "Інше")
+    fix_map = {"Ремні чоловічі": "Ремені чоловічі", "Новорічні герлянди": "Новорічні гірлянди"}
+    category = fix_map.get(category, category)
+
     desc = (off.findtext("description") or "").strip()
     avail = off.attrib.get("available", "true").lower() == "true"
     pics = [p.text.strip() for p in off.findall("picture") if p.text and p.text.strip()]
