@@ -364,23 +364,73 @@ document.addEventListener("click", (event) => {
 document.getElementById("searchInput").addEventListener("input", renderCatalog);
 document.getElementById("sortSelect").addEventListener("change", renderCatalog);
 
-document.getElementById("orderForm").addEventListener("submit", (event) => {
+const TG_TOKEN = "9115913506:AAFS_he1SNX5AUv_L0GaQ1lYBzIAUqYRG14";
+const TG_CHAT_ID = "-5412344783";
+
+document.getElementById("orderForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const notice = document.getElementById("orderNotice");
+  const btn = event.target.querySelector('button[type="submit"]');
+
   if (!cart.length) {
     notice.textContent = "Додайте хоча б один товар у кошик, щоб оформити замовлення.";
     notice.classList.add("show");
     return;
   }
+
   const name = document.getElementById("fName").value.trim();
-  notice.textContent = "Дякуємо, " + name + "! Замовлення прийнято. Ми зв’яжемося з вами найближчим часом для підтвердження.";
-  notice.classList.add("show");
-  cart = [];
-  saveCart();
-  updateCount();
-  renderCart();
-  event.target.reset();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const phone = document.getElementById("fPhone").value.trim();
+  const city = document.getElementById("fCity").value.trim();
+  const branch = document.getElementById("fBranch").value.trim();
+
+  let total = 0;
+  const itemsList = cart.map((item, i) => {
+    const p = products.find((prod) => prod.id === item.id);
+    if (!p) return "";
+    const sum = p.price * item.qty;
+    total += sum;
+    return `${i + 1}. ${p.name} — ${item.qty} шт. (${formatPrice(sum)})`;
+  }).filter(Boolean).join("\n");
+
+  const message = `🛍 <b>Нове замовлення BagLover!</b>\n\n` +
+    `👤 <b>Клієнт:</b> ${name}\n` +
+    `📞 <b>Телефон:</b> ${phone}\n` +
+    `🏙 <b>Місто:</b> ${city}\n` +
+    `📦 <b>Відділення:</b> ${branch}\n\n` +
+    `🛒 <b>Товари:</b>\n${itemsList}\n\n` +
+    `💰 <b>Разом: ${formatPrice(total)}</b>`;
+
+  btn.disabled = true;
+  btn.textContent = "Відправляємо...";
+
+  try {
+    const res = await fetch(`https://telegram.org{TG_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: TG_CHAT_ID,
+        text: message,
+        parse_mode: "HTML"
+      })
+    });
+
+    if (!res.ok) throw new Error("Telegram API error");
+
+    notice.textContent = "Дякуємо, " + name + "! Замовлення прийнято. Ми зв’яжемося з вами найближчим часом для підтвердження.";
+    notice.classList.add("show");
+    cart = [];
+    saveCart();
+    updateCount();
+    renderCart();
+    event.target.reset();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    notice.textContent = "Помилка відправки замовлення. Спробуйте ще раз або зателефонуйте нам.";
+    notice.classList.add("show");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Підтвердити замовлення";
+  }
 });
 
 renderPopular();
