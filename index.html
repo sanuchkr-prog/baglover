@@ -404,14 +404,9 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
   btn.textContent = "Відправляємо...";
 
   try {
-    const res = await fetch(`https://telegram.org{TG_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: TG_CHAT_ID,
-        text: message
-      })
-    });
+    const url = `https://telegram.org{TG_TOKEN}/sendMessage?chat_id=${encodeURIComponent(TG_CHAT_ID)}&text=${encodeURIComponent(message)}`;
+    const res = await fetch(url);
+
 
     const data = await res.json();
     if (!res.ok || !data.ok) {
