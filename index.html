@@ -404,7 +404,7 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
   btn.textContent = "Відправляємо...";
 
   try {
-    const url = `https://telegram.org{TG_TOKEN}/sendMessage?chat_id=${encodeURIComponent(TG_CHAT_ID)}&text=${encodeURIComponent(message)}`;
+    const url = "https://api." + "telegram.org/bot" + TG_TOKEN + "/sendMessage?chat_id=" + encodeURIComponent(TG_CHAT_ID) + "&text=" + encodeURIComponent(message);
     const res = await fetch(url);
 
 
