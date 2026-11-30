@@ -392,13 +392,13 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
     return `${i + 1}. ${p.name} — ${item.qty} шт. (${formatPrice(sum)})`;
   }).filter(Boolean).join("\n");
 
-  const message = `🛍 <b>Нове замовлення BagLover!</b>\n\n` +
-    `👤 <b>Клієнт:</b> ${name}\n` +
-    `📞 <b>Телефон:</b> ${phone}\n` +
-    `🏙 <b>Місто:</b> ${city}\n` +
-    `📦 <b>Відділення:</b> ${branch}\n\n` +
-    `🛒 <b>Товари:</b>\n${itemsList}\n\n` +
-    `💰 <b>Разом: ${formatPrice(total)}</b>`;
+  const message = `🛍 Нове замовлення BagLover!\n\n` +
+    `👤 Клієнт: ${name}\n` +
+    `📞 Телефон: ${phone}\n` +
+    `🏙 Місто: ${city}\n` +
+    `📦 Відділення: ${branch}\n\n` +
+    `🛒 Товари:\n${itemsList}\n\n` +
+    `💰 Разом: ${formatPrice(total)}`;
 
   btn.disabled = true;
   btn.textContent = "Відправляємо...";
@@ -409,12 +409,14 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: TG_CHAT_ID,
-        text: message,
-        parse_mode: "HTML"
+        text: message
       })
     });
 
-    if (!res.ok) throw new Error("Telegram API error");
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.description || "Telegram API error");
+    }
 
     notice.textContent = "Дякуємо, " + name + "! Замовлення прийнято. Ми зв’яжемося з вами найближчим часом для підтвердження.";
     notice.classList.add("show");
@@ -425,13 +427,14 @@ document.getElementById("orderForm").addEventListener("submit", async (event) =>
     event.target.reset();
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (err) {
-    notice.textContent = "Помилка відправки замовлення. Спробуйте ще раз або зателефонуйте нам.";
+    notice.textContent = "Помилка: " + err.message;
     notice.classList.add("show");
   } finally {
     btn.disabled = false;
     btn.textContent = "Підтвердити замовлення";
   }
 });
+
 
 renderPopular();
 renderCategoryCards();
