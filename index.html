@@ -241,16 +241,29 @@ const showPage = (name) => {
   if (name === "cart") renderCart();
 };
 
-const productCard = (product) => `
-  <article class="card">
+const isOutOfStock = (p) =>
+  p.available === false ||
+  p.inStock === false ||
+  p.stock === 0 ||
+  p.quantity === 0 ||
+  String(p.available).toLowerCase() === "false" ||
+  String(p.status || "").toLowerCase().includes("немає");
+
+const productCard = (product) => {
+  const out = isOutOfStock(product);
+  return `
+  <article class="card" style="${out ? "opacity:0.75;" : ""}">
     <div class="card-img"><img src="${product.img}" alt="${product.name}" loading="lazy" onerror="this.onerror=null;this.src=placeholderImg"></div>
     <div class="card-body">
       <span class="card-cat">${product.category}</span>
       <h3 class="card-name" style="font-family:'Nunito',Arial,sans-serif;font-weight:600">${product.name}</h3>
       <div class="card-price">${formatPrice(product.price)}</div>
-      <button class="btn" data-add="${product.id}">Додати в кошик</button>
+      ${out
+        ? `<button class="btn" disabled style="background:#d5cfd1;color:#6e6668;cursor:not-allowed">Немає в наявності</button>`
+        : `<button class="btn" data-add="${product.id}">Додати в кошик</button>`}
     </div>
   </article>`;
+};
 
 const renderPopular = () => {
   document.getElementById("popularGrid").innerHTML = products.slice(0, 4).map(productCard).join("");
@@ -287,13 +300,15 @@ const updateCount = () => {
 };
 
 const addToCart = (id) => {
+  const product = products.find((p) => p.id === id);
+  if (!product || isOutOfStock(product)) return;
   const existing = cart.find((item) => item.id === id);
   if (existing) existing.qty += 1;
   else cart.push({ id: id, qty: 1 });
   saveCart();
   updateCount();
 };
-
+  
 const changeQty = (id, delta) => {
   const item = cart.find((entry) => entry.id === id);
   if (!item) return;
