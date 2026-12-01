@@ -242,6 +242,7 @@ const showPage = (name) => {
 };
 
 const isOutOfStock = (p) =>
+  Boolean(p.outOfStock) ||
   p.available === false ||
   p.inStock === false ||
   p.stock === 0 ||
