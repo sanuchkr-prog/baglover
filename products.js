@@ -150,7 +150,7 @@ const products = [
       "https://images.prom.ua/7031404577_gamanets-cholovichij-bretton.jpg",
       "https://images.prom.ua/7031404567_gamanets-cholovichij-bretton.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 2892919421,
@@ -202,7 +202,7 @@ const products = [
       "https://images.prom.ua/7031725306_gamanets-cholovichij.jpg",
       "https://images.prom.ua/7031725295_gamanets-cholovichij.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 2894083268,
@@ -741,7 +741,7 @@ const products = [
       "https://images.prom.ua/7047531481_shkiryana-cholovicha-bananka.jpg",
       "https://images.prom.ua/7047560424_shkiryana-cholovicha-bananka.jpg"
     ],
-    "outOfStock": true
+    "outOfStock": false
   },
   {
     "id": 2904386772,
@@ -891,7 +891,7 @@ const products = [
     "images": [
       "https://images.prom.ua/7058407238_lakonichna-klasichna-sumochka.jpg"
     ],
-    "outOfStock": true
+    "outOfStock": false
   },
   {
     "id": 2915217671,
@@ -1385,7 +1385,7 @@ const products = [
       "https://images.prom.ua/7398665794_stilna-klasichna-sumochka.jpg",
       "https://images.prom.ua/7398665791_stilna-klasichna-sumochka.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 3055423629,
@@ -1451,7 +1451,7 @@ const products = [
       "https://images.prom.ua/7398624793_zhinocha-sumochka-pryamokutnoyi.jpg",
       "https://images.prom.ua/7398624752_zhinocha-sumochka-pryamokutnoyi.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 3055452364,
@@ -1479,7 +1479,7 @@ const products = [
       "https://images.prom.ua/7728361800_brendovana-klasichna-sumochka.jpg",
       "https://images.prom.ua/7728361670_brendovana-klasichna-sumochka.jpg"
     ],
-    "outOfStock": true
+    "outOfStock": false
   },
   {
     "id": 3055455143,
@@ -1534,7 +1534,7 @@ const products = [
       "https://images.prom.ua/7412878104_zhinocha-sumochka-ne.jpg",
       "https://images.prom.ua/7412878102_zhinocha-sumochka-ne.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 3062404735,
@@ -1593,7 +1593,7 @@ const products = [
       "https://images.prom.ua/7508797036_klasichna-sumochka-z.jpg",
       "https://images.prom.ua/7508797049_klasichna-sumochka-z.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 3102242732,
@@ -1608,7 +1608,7 @@ const products = [
       "https://images.prom.ua/7508815126_brendovana-klasichna-sumochka.jpg",
       "https://images.prom.ua/7508815150_brendovana-klasichna-sumochka.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 3102242741,
@@ -1681,7 +1681,7 @@ const products = [
       "https://images.prom.ua/7508828211_brendovana-klasichna-sumochka.jpg",
       "https://images.prom.ua/7508828204_brendovana-klasichna-sumochka.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 3119216422,
