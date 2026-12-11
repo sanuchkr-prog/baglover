@@ -604,7 +604,7 @@ const products = [
       "https://images.prom.ua/7039546045_sumka-zhinocha-ovalnoyi.jpg",
       "https://images.prom.ua/7039546049_sumka-zhinocha-ovalnoyi.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 2898536175,
@@ -633,7 +633,7 @@ const products = [
       "https://images.prom.ua/7039547418_sumka-zhinocha-na.jpg",
       "https://images.prom.ua/7039547423_sumka-zhinocha-na.jpg"
     ],
-    "outOfStock": true
+    "outOfStock": false
   },
   {
     "id": 2898613074,
@@ -771,7 +771,7 @@ const products = [
       "https://images.prom.ua/7049742184_malenka-sumochka-z.jpg",
       "https://images.prom.ua/7049743939_malenka-sumochka-z.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 2904442553,
@@ -1130,7 +1130,7 @@ const products = [
       "https://images.prom.ua/7058407166_stilna-sumochka-z.jpg",
       "https://images.prom.ua/7058407254_stilna-sumochka-z.jpg"
     ],
-    "outOfStock": true
+    "outOfStock": false
   },
   {
     "id": 2939196330,
@@ -1412,7 +1412,7 @@ const products = [
       "https://images.prom.ua/7398594215_stilna-ta-lakonichna.jpg",
       "https://images.prom.ua/7398594217_stilna-ta-lakonichna.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 3055433878,
@@ -1465,7 +1465,7 @@ const products = [
       "https://images.prom.ua/7398649045_brendovana-klasichna-sumochka.jpg",
       "https://images.prom.ua/7398649064_brendovana-klasichna-sumochka.jpg"
     ],
-    "outOfStock": false
+    "outOfStock": true
   },
   {
     "id": 3055453850,
